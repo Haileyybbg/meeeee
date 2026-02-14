@@ -1,0 +1,163 @@
+/* 1. The Pink Grid Background */
+/* 1. Reset the Body (Remove the old cherry background from here) */
+body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Prevents scrollbars if rows get too big */
+    font-family: 'Press Start 2P', cursive;
+    
+    /* We need to center your main window on top of the background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. The Container holding all the rows */
+.animated-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Puts this BEHIND your main window */
+    display: flex;
+    flex-direction: column; /* Stacks the rows vertically */
+}
+
+/* 3. The Rows (Shared Styles) */
+.row-left, .row-right {
+    flex: 1; /* Makes every row the exact same height */
+    width: 100%;
+    
+    /* Cherry Settings */
+    background-image: url('cherry.png');
+    background-size: 150px; /* IMPORTANT: Remember this number! */
+    background-repeat: repeat-x; /* Repeats sideways only */
+    background-color: #fff; /* White background behind cherries */
+}
+
+/* 4. The Animations */
+.row-left {
+    animation: slideLeft 5s linear infinite;
+}
+
+.row-right {
+    animation: slideRight 5s linear infinite;
+}
+
+/* 5. The Keyframes (The Math) */
+@keyframes slideLeft {
+    from { background-position-x: 0px; }
+    to { background-position-x: -150px; } /* Must match background-size! */
+}
+
+@keyframes slideRight {
+    from { background-position-x: 0px; }
+    to { background-position-x: 150px; } /* Must match background-size! */
+}
+
+/* 2. The Retro Window Container */
+.container {
+    background-color: #fff;
+    width: 450px;
+    border: 2px solid #000;
+    /* This creates the hard "pop-up" shadow */
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.1); 
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. The Window Title Bar (Blue/Purple strip at top) */
+.title-bar {
+    background: linear-gradient(90deg, #b0c4de, #e6e6fa); /* Periwinkle gradient */
+    border-bottom: 2px solid #000;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-text {
+    font-size: 0.8rem;
+    color: #000;
+}
+
+.window-controls span {
+    border: 1px solid #000;
+    background: #fff;
+    padding: 2px 6px;
+    margin-left: 4px;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.close {
+    background: #ffb6c1 !important; /* Pink close button */
+}
+
+/* 4. The Content Area */
+.content {
+    padding: 30px;
+    text-align: center;
+}
+
+.gif {
+    width: 150px;
+    border: 2px solid #000; /* Picture frame border */
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 1.2rem;
+    color: #000;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* 5. The Buttons */
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000; /* Hard shadow */
+    transition: all 0.1s;
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+}
+
+.yes-button {
+    background-color: #b9ffb0; /* Pastel Green */
+    color: black;
+}
+
+.no-button {
+    background-color: #ffb6c1; /* Pastel Pink */
+    color: black;
+}
+/* This is the recipe for the movement */
+@keyframes float {
+    0% {
+        /* Start position */
+        background-position: 0px 0px;
+    }
+    50% {
+        /* Midway point: Move the background 40px to the right */
+        /* You can change '40px' to '100px' for a wider drift */
+        background-position: 40px 0px;
+    }
+    100% {
+        /* End position: Back to start for a smooth loop */
+        background-position: 0px 0px;
+    }
+}
